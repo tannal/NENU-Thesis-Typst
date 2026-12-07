@@ -1,4 +1,5 @@
 #counter(math.equation).update(0)
+#import "@preview/lovelace:0.3.0": *
 
 #let measured-table(headers, cells, caption) = figure(
   table(columns: headers.len(), align: center,
@@ -137,12 +138,53 @@ $ sum_(j=a)^b Phi(cal(M)_k (n_j)) = sum_(j=a)^b d_j equiv "Meter"(cal(B)) $ <eq-
 
 === 增强流水线与语料池
 
-增强只在已隔离的训练族内执行。流水线先解析实际事件，再整体平移音高，保留拍号、单位时值与支持的结构，最后按显式音高规则重写规范化文本。由于原始主音元数据缺失，本轮实现的是基于中性调号与显式音高的平移，而非任意真实调号的协同转写；这与 #ref(<sec-ch3-data>) 的规范化选择保持一致，使增强前后的评价标准可以直接比较。
+增强只在已隔离的训练族内执行。流水线先解析实际事件，再整体平移音高，保留拍号、单位时值与支持的结构，最后按显式音高规则重写规范化文本。由于原始主音元数据缺失，本轮实现的是基于中性调号与显式音高的平移，而非任意真实调号的协同转写；这与 #ref(<sec-ch3-data>) 的规范化选择保持一致，使增强前后的评价标准可以直接比较。为了在统一视图下呈现移调增强、六档非嵌入容量梯队、留出外推检验以及前缀条件可控生成之间的完整数据流与实验接口，@fig-ch4-ladder 给出了第四章的整体系统架构。
 
 #figure(
   image("fig/arch-ch4-ladder.svg", width: 100%),
-  caption: [训练族内的十二偏移增强与六档参数梯队的整体设计],
+  caption: [第四章模型扩展定律、群对称增强与前缀受控生成系统架构。自上而下依次展示训练族内 $bb(Z)_(12)$ 整曲平移流水线、跨三个数量级的六档非嵌入容量梯队、XL 整档留出外推与九维双轨评估，以及 50 族同提示配对干预与自相似结构分析],
 ) <fig-ch4-ladder>
+
+由@fig-ch4-ladder 可以清晰看出第四章四大模块的协同架构与接口边界：第一层（群对称增强）在已隔离的 35,442 条训练族内部施加整曲平移算子 $cal(T)_k(p) = p + k$（$k in {-5, dots, +6}$），在多口径规模审计的基础上通过 Mini 匹配对照量化 $+5$ 半音压力鲁棒增益与原始域内分布稀释间的定量权衡；第二层（六档容量梯队）在统一 Pre-LN 权重共享架构、$T = 256$ 上下文与完整优化器及 RNG 原子断点机制下，沿非嵌入参数公式 $N = L(12 d^2 + 13 d) + 2 d$ 构建从 Nano（0.20M）到 XL（302.31M）的六档工程梯队，并将 XL 整档以虚线边界严格留出；第三层（外推与双轨）先在 15M/20M/25M 共同累计目标处完成事后轨迹对齐，随后用前五档拟合联合幂律模型检验未见 XL 的留出误差降幅，并联运行每档 3,000 请求的无修复语法覆盖与九维计算音乐学诊断；第四层（前缀可控性）面向来自 50 个未见测试旋律族的 100 条四小节提示，在排除输入前缀后仅评分自主续写的后四小节，结合 10,000 次按族自助重采样与续写八小节自相似矩阵（SSM）闭环验证前缀条件对曲式结构的调控效力。
+
+上述训练族内十二偏移增强、确定性往返编码与多口径去重审计的完整执行流程如@algo-ch4-augment 所示。该算法复用第三章的共享词表与最长匹配编码器，对每一条训练记录依次施加整数偏移 $k in {-5, dots, +6}$ 的整曲显式音高平移，在写入滑动窗口二进制流前强制校验逐字往返恒等性与合法 MIDI 音域，并同步记录呈现数、唯一文本数、唯一事件数与累计有效评分目标数。
+
+#figure(
+  kind: "algorithm",
+  pseudocode-list(
+    booktabs: true,
+    title: [Training-Only Twelve-Offset Transposition Augmentation]
+  )[
+    + *function* $italic("augment")(cal(D)_"train", italic("Vocab"), K_"max", T, Delta_"stride")$
+    + *assert* $cal(F)_"train" inter (cal(F)_"val" union cal(F)_"test") = emptyset$
+    + $cal(B) arrow.l [ ]$, $cal(U)_"text" arrow.l emptyset$, $cal(U)_"event" arrow.l emptyset$, $P_"cnt" arrow.l 0$, $D_"aug" arrow.l 0$
+    + *for* *each* $r = (M, L, B) in cal(D)_"train"$ *do*
+      + *for* $k$ *from* $-5$ *to* $+6$ *do*
+        + $B'_k arrow.l [ ]$
+        + *for* *each* $tau in italic("lex")(B)$ *do*
+          + *if* $tau$ 为显式音高事件 $(a, n, o)$ *then*
+            + $p' arrow.l italic("to_midi")(a, n, o) + k$
+            + *assert* $p' in [0, 127]$
+            + $B'_k."append"(italic("to_explicit_abc")(p'))$
+          + *else if* $tau$ 为隐式音高或中途转调标记 *then*
+            + *raise* [非显式音高语料错误]
+          + *else*
+            + $B'_k."append"(tau)$
+          + *end*
+        + *end*
+        + $s'_k arrow.l italic("format_abc")(M, L, "K:C", B'_k)$
+        + $bold(x) arrow.l italic("encode")(s'_k, italic("Vocab"), K_"max")$
+        + *assert* $italic("decode")(bold(x), italic("Vocab")) = s'_k$
+        + $(cal(R), n_"tgt") arrow.l italic("slice_windows")(bold(x), T, Delta_"stride")$
+        + $cal(B)."extend"(cal(R))$, $P_"cnt" arrow.l P_"cnt" + 1$, $D_"aug" arrow.l D_"aug" + n_"tgt"$
+        + $cal(U)_"text" arrow.l cal(U)_"text" union {s'_k}$, $cal(U)_"event" arrow.l cal(U)_"event" union {italic("events")(s'_k)}$
+      + *end*
+    + *end*
+    + 写入二进制文件头并计算 $"SHA-256"(cal(B))$ 审计清单
+    + *return* $(cal(B), P_"cnt", |cal(U)_"text"|, |cal(U)_"event"|, D_"aug")$
+  ],
+  caption: [训练族内十二偏移整曲移调增强与多口径审计算法],
+) <algo-ch4-augment>
 
 训练集 35,442 条记录，每条十二次呈现形成 425,304 个增强版本，一次完整增强池包含 78,028,625 个评分目标。去重审计得到 232,295 个唯一规范化文本与 232,278 个唯一绝对音高事件序列，两者相差 17 条，来自不同表记映射到同一音乐事件的情形。约 193,026 次呈现与其他绝对事件序列重复，占呈现数的 45.4%，来源包括原始记录本身已有的移调关系与增强后的碰撞。
 

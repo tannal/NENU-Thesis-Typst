@@ -1,8 +1,80 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="860" height="790" viewBox="0 0 860 790" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="445" viewBox="0 0 860 445" font-family="Noto Sans CJK SC, Source Han Sans SC, WenQuanYi Zen Hei, PingFang SC, Microsoft YaHei, DejaVu Sans, sans-serif">
 <defs>
-<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5b6b7c"/></marker>
-<pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="#e8eef5" stroke-width="0.7"/></pattern>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#1a1a1a"/></marker>
+<marker id="ah-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#525252"/></marker>
 </defs>
-<rect width="860" height="790" fill="white"/>
-<rect width="860" height="790" fill="url(#grid)"/>
-<circle cx="26" cy="28" r="9" fill="none" stroke="#0f766e" stroke-width="2"/><path d="M 22 28 L 30 28 M 26 24 L 26 32" stroke="#0f766e" stroke-width="2"/><path d="M 245 16 L 255 16 M 250 11 L 250 21" stroke="#22b8cf" stroke-width="1.6"/><path d="M 495 16 L 505 16 M 500 11 L 500 21" stroke="#22b8cf" stroke-width="1.6"/><path d="M 745 16 L 755 16 M 750 11 L 750 21" stroke="#22b8cf" stroke-width="1.6"/><rect x="20" y="44" width="820" height="170" rx="4" fill="#f4f6f9" stroke="#3c4a5a" stroke-width="1.4"/><text x="40" y="78" font-size="24" font-weight="700" fill="#1f2933">01</text><text x="84" y="77" font-size="19" font-weight="700" fill="#1f2933">数据构建与规范化</text><rect x="44.0" y="110" width="246.66666666666666" height="84" rx="3" fill="white" stroke="#3c4a5a" stroke-width="1.1"/><text x="167.33333333333331" y="148.0" font-size="16" font-weight="600" text-anchor="middle" fill="#1f2933">公开语料</text><text x="167.33333333333331" y="168.0" font-size="12.5" text-anchor="middle" fill="#6b7a8f">folk-rnn v3</text><text x="167.33333333333331" y="185.0" font-size="12.5" text-anchor="middle" fill="#6b7a8f">45,850 条</text><rect x="306.66666666666663" y="110" width="246.66666666666666" height="84" rx="3" fill="white" stroke="#3c4a5a" stroke-width="1.1"/><text x="429.99999999999994" y="148.0" font-size="16" font-weight="600" text-anchor="middle" fill="#1f2933">语义去重</text><text x="429.99999999999994" y="168.0" font-size="12.5" text-anchor="middle" fill="#6b7a8f">绝对事件去重</text><text x="429.99999999999994" y="185.0" font-size="12.5" text-anchor="middle" fill="#6b7a8f">44,304 条</text><line x1="292.66666666666663" y1="152.0" x2="303.66666666666663" y2="152.0" stroke="#5b6b7c" stroke-width="1.4" marker-end="url(#ah)"/><rect x="569.3333333333333" y="110" width="246.66666666666666" height="84" rx="3" fill="white" stroke="#3c4a5a" stroke-width="1.1"/><text x="692.6666666666666" y="148.0" font-size="16" font-weight="600" text-anchor="middle" fill="#1f2933">旋律族隔离</text><text x="692.6666666666666" y="168.0" font-size="12.5" text-anchor="middle" fill="#6b7a8f">轮廓键聚类</text><text x="692.6666666666666" y="185.0" font-size="12.5" text-anchor="middle" fill="#6b7a8f">22,011 族</text><line x1="555.3333333333333" y1="152.0" x2="566.3333333333333" y2="152.0" stroke="#5b6b7c" stroke-width="1.4" marker-end="url(#ah)"/><rect x="20" y="230" width="820" height="170" rx="4" fill="#f4f6f9" stroke="#3c4a5a" stroke-width="1.4"/><text x="40" y="264" font-size="24" font-weight="700" fill="#1f2933">02</text><text x="84" y="263" font-size="19" font-weight="700" fill="#1f2933">乐理分词与可逆编码</text><rect x="44.0" y="296" width="246.66666666666666" height="84" rx="3" fill="white" stroke="#3c4a5a" stroke-width="1.1"/><text x="167.33333333333331" y="334.0" font-size="16" font-weight="600" text-anchor="middle" fill="#1f2933">字符级 / BPE-256</text><text x="167.33333333333331" y="354.0" font-size="12.5" text-anchor="middle" fill="#6b7a8f">词表 43 / 256</text><text x="167.33333333333331" y="371.0" font-size="12.5" text-anchor="middle" fill="#6b7a8f">通用合并基线</text><rect x="306.66666666666663" y="296" width="246.66666666666666" height="84" rx="3" fill="white" stroke="#3c4a5a" stroke-width="1.1"/><text x="429.99999999999994" y="334.0" font-size="16" font-weight="600" text-anchor="middle" fill="#1f2933">ABCTokenizer</text><text x="429.99999999999994" y="354.0" font-size="12.5" text-anchor="middle" fill="#6b7a8f">最长匹配 K=4</text><text x="429.99999999999994" y="371.0" font-size="12.5" text-anchor="middle" fill="#6b7a8f">词表 118</text><line x1="292.66666666666663" y1="338.0" x2="303.66666666666663" y2="338.0" stroke="#5b6b7c" stroke-width="1.4" marker-end="url(#ah)"/><rect x="569.3333333333333" y="296" width="246.66666666666666" height="84" rx="3" fill="white" stroke="#3c4a5a" stroke-width="1.1"/><text x="692.6666666666666" y="334.0" font-size="16" font-weight="600" text-anchor="middle" fill="#1f2933">逐字可逆校验</text><text x="692.6666666666666" y="354.0" font-size="12.5" text-anchor="middle" fill="#6b7a8f">往返恒等</text><text x="692.6666666666666" y="371.0" font-size="12.5" text-anchor="middle" fill="#6b7a8f">OOV = 0</text><line x1="555.3333333333333" y1="338.0" x2="566.3333333333333" y2="338.0" stroke="#5b6b7c" stroke-width="1.4" marker-end="url(#ah)"/><rect x="20" y="416" width="820" height="170" rx="4" fill="#f4f6f9" stroke="#3c4a5a" stroke-width="1.4"/><text x="40" y="450" font-size="24" font-weight="700" fill="#1f2933">03</text><text x="84" y="449" font-size="19" font-weight="700" fill="#1f2933">自回归建模与规模扩展</text><rect x="44.0" y="482" width="246.66666666666666" height="84" rx="3" fill="white" stroke="#3c4a5a" stroke-width="1.1"/><text x="167.33333333333331" y="520.0" font-size="16" font-weight="600" text-anchor="middle" fill="#1f2933">四种基准架构</text><text x="167.33333333333331" y="540.0" font-size="12.5" text-anchor="middle" fill="#6b7a8f">RNN · LSTM</text><text x="167.33333333333331" y="557.0" font-size="12.5" text-anchor="middle" fill="#6b7a8f">Post-LN · GPT2ABC</text><rect x="306.66666666666663" y="482" width="246.66666666666666" height="84" rx="3" fill="white" stroke="#3c4a5a" stroke-width="1.1"/><text x="429.99999999999994" y="520.0" font-size="16" font-weight="600" text-anchor="middle" fill="#1f2933">六档容量梯队</text><text x="429.99999999999994" y="540.0" font-size="12.5" text-anchor="middle" fill="#6b7a8f">0.20M → 302M</text><text x="429.99999999999994" y="557.0" font-size="12.5" text-anchor="middle" fill="#6b7a8f">非嵌入参数</text><line x1="292.66666666666663" y1="524.0" x2="303.66666666666663" y2="524.0" stroke="#5b6b7c" stroke-width="1.4" marker-end="url(#ah)"/><rect x="569.3333333333333" y="482" width="246.66666666666666" height="84" rx="3" fill="white" stroke="#3c4a5a" stroke-width="1.1"/><text x="692.6666666666666" y="520.0" font-size="16" font-weight="600" text-anchor="middle" fill="#1f2933">十二半音增强</text><text x="692.6666666666666" y="540.0" font-size="12.5" text-anchor="middle" fill="#6b7a8f">整曲平移</text><text x="692.6666666666666" y="557.0" font-size="12.5" text-anchor="middle" fill="#6b7a8f">音程与时值守恒</text><line x1="555.3333333333333" y1="524.0" x2="566.3333333333333" y2="524.0" stroke="#5b6b7c" stroke-width="1.4" marker-end="url(#ah)"/><rect x="20" y="602" width="820" height="170" rx="4" fill="#f4f6f9" stroke="#3c4a5a" stroke-width="1.4"/><text x="40" y="636" font-size="24" font-weight="700" fill="#1f2933">04</text><text x="84" y="635" font-size="19" font-weight="700" fill="#1f2933">多维评价与条件生成</text><rect x="44.0" y="668" width="246.66666666666666" height="84" rx="3" fill="white" stroke="#3c4a5a" stroke-width="1.1"/><text x="167.33333333333331" y="706.0" font-size="16" font-weight="600" text-anchor="middle" fill="#1f2933">统计学习层</text><text x="167.33333333333331" y="726.0" font-size="12.5" text-anchor="middle" fill="#6b7a8f">NLL · PPL · BPC</text><text x="167.33333333333331" y="743.0" font-size="12.5" text-anchor="middle" fill="#6b7a8f">Top-k 准确率</text><rect x="306.66666666666663" y="668" width="246.66666666666666" height="84" rx="3" fill="white" stroke="#3c4a5a" stroke-width="1.1"/><text x="429.99999999999994" y="706.0" font-size="16" font-weight="600" text-anchor="middle" fill="#1f2933">音乐事件层</text><text x="429.99999999999994" y="726.0" font-size="12.5" text-anchor="middle" fill="#6b7a8f">覆盖率 · 九维特征</text><line x1="292.66666666666663" y1="710.0" x2="303.66666666666663" y2="710.0" stroke="#5b6b7c" stroke-width="1.4" marker-end="url(#ah)"/><rect x="569.3333333333333" y="668" width="246.66666666666666" height="84" rx="3" fill="white" stroke="#3c4a5a" stroke-width="1.1"/><text x="692.6666666666666" y="706.0" font-size="16" font-weight="600" text-anchor="middle" fill="#1f2933">条件与资源</text><text x="692.6666666666666" y="726.0" font-size="12.5" text-anchor="middle" fill="#6b7a8f">前缀配对 · 显存延迟</text><line x1="555.3333333333333" y1="710.0" x2="566.3333333333333" y2="710.0" stroke="#5b6b7c" stroke-width="1.4" marker-end="url(#ah)"/><path d="M 430 214 L 430 220 L 430 220 L 430 226" fill="none" stroke="#5b6b7c" stroke-width="1.4" marker-end="url(#ah)"/><path d="M 430 400 L 430 406 L 430 406 L 430 412" fill="none" stroke="#5b6b7c" stroke-width="1.4" marker-end="url(#ah)"/><path d="M 430 586 L 430 592 L 430 592 L 430 598" fill="none" stroke="#5b6b7c" stroke-width="1.4" marker-end="url(#ah)"/></svg>
+<rect width="860" height="445" fill="#ffffff"/>
+<text x="20" y="46" font-size="14" font-weight="700" fill="#111111">L1 数据隔离</text>
+<text x="20" y="63" font-size="11" fill="#525252">第 3.2 节</text>
+<rect x="140" y="16" width="700" height="78" rx="4" fill="#f7f7f7" stroke="#1f1f1f" stroke-width="1.3"/>
+<text x="152" y="38" font-size="13.5" font-weight="700" fill="#111111">语料审计与旋律族隔离</text>
+<rect x="752.4" y="23" width="77.6" height="20" rx="10" fill="#ffffff" stroke="#1f1f1f" stroke-width="1"/>
+<text x="791.2" y="36.5" font-size="10.5" font-weight="600" text-anchor="middle" fill="#111111">族交集 = 0</text>
+<rect x="156" y="46" width="196" height="36" rx="3" fill="#ffffff" stroke="#1f1f1f" stroke-width="1.2"/>
+<text x="254.0" y="60.5" font-size="13" font-weight="700" text-anchor="middle" fill="#111111">事件去重</text>
+<text x="254.0" y="78.5" font-size="10.5" text-anchor="middle" fill="#4a4a4a">45,850 → 44,304</text>
+<rect x="392" y="46" width="196" height="36" rx="3" fill="#ffffff" stroke="#1f1f1f" stroke-width="1.2"/>
+<text x="490.0" y="60.5" font-size="13" font-weight="700" text-anchor="middle" fill="#111111">旋律族聚类</text>
+<text x="490.0" y="78.5" font-size="10.5" text-anchor="middle" fill="#4a4a4a">22,011 旋律族</text>
+<rect x="628" y="46" width="196" height="36" rx="3" fill="#ffffff" stroke="#1f1f1f" stroke-width="1.2"/>
+<text x="726.0" y="60.5" font-size="13" font-weight="700" text-anchor="middle" fill="#111111">按族 8:1:1 切分</text>
+<text x="726.0" y="78.5" font-size="10.5" text-anchor="middle" fill="#4a4a4a">35,442 / 4,425 / 4,437</text>
+<path d="M 352.0 64.0 L 390.0 64.0" fill="none" stroke="#1a1a1a" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M 588.0 64.0 L 626.0 64.0" fill="none" stroke="#1a1a1a" stroke-width="1.3" marker-end="url(#ah)"/>
+<line x1="20" y1="114" x2="840" y2="114" stroke="#737373" stroke-width="1.0" stroke-dasharray="5 4"/>
+<text x="840" y="108" font-size="11" font-weight="600" text-anchor="end" fill="#525252">契约 1：词表与增广仅限训练族</text>
+<text x="20" y="156" font-size="14" font-weight="700" fill="#111111">L2 表示分词</text>
+<text x="20" y="173" font-size="11" fill="#525252">第 3.3–3.4 节</text>
+<rect x="140" y="126" width="700" height="78" rx="4" fill="#f7f7f7" stroke="#1f1f1f" stroke-width="1.3"/>
+<text x="152" y="148" font-size="13.5" font-weight="700" fill="#111111">确定性可逆分词与信息论对齐</text>
+<rect x="760.0" y="133" width="70.0" height="20" rx="10" fill="#ffffff" stroke="#1f1f1f" stroke-width="1"/>
+<text x="795.0" y="146.5" font-size="10.5" font-weight="600" text-anchor="middle" fill="#111111">OOV = 0%</text>
+<rect x="156" y="156" width="196" height="36" rx="3" fill="#ebebeb" stroke="#000000" stroke-width="1.6"/>
+<text x="254.0" y="170.5" font-size="13" font-weight="700" text-anchor="middle" fill="#000000">ABCTokenizer</text>
+<text x="254.0" y="188.5" font-size="10.5" text-anchor="middle" fill="#333333">|V| = 118 · K = 4</text>
+<rect x="392" y="156" width="196" height="36" rx="3" fill="#ffffff" stroke="#1f1f1f" stroke-width="1.2"/>
+<text x="490.0" y="170.5" font-size="13" font-weight="700" text-anchor="middle" fill="#111111">对照分词方案</text>
+<text x="490.0" y="188.5" font-size="10.5" text-anchor="middle" fill="#4a4a4a">Char (43) / BPE (256)</text>
+<rect x="628" y="156" width="196" height="36" rx="3" fill="#ffffff" stroke="#1f1f1f" stroke-width="1.2"/>
+<text x="726.0" y="170.5" font-size="13" font-weight="700" text-anchor="middle" fill="#111111">统一 BPC 度量</text>
+<text x="726.0" y="188.5" font-size="10.5" text-anchor="middle" fill="#4a4a4a">0.7037 bpc</text>
+<path d="M 352.0 174.0 L 390.0 174.0" fill="none" stroke="#1a1a1a" stroke-width="1.3" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<path d="M 588.0 174.0 L 626.0 174.0" fill="none" stroke="#1a1a1a" stroke-width="1.3" marker-end="url(#ah)"/>
+<line x1="20" y1="224" x2="840" y2="224" stroke="#737373" stroke-width="1.0" stroke-dasharray="5 4"/>
+<text x="840" y="218" font-size="11" font-weight="600" text-anchor="end" fill="#525252">契约 2：统一规范序列，T = 256</text>
+<text x="20" y="266" font-size="14" font-weight="700" fill="#111111">L3 架构规模</text>
+<text x="20" y="283" font-size="11" fill="#525252">第 3.5 &amp; 4 章</text>
+<rect x="140" y="236" width="700" height="82" rx="4" fill="#f7f7f7" stroke="#1f1f1f" stroke-width="1.3"/>
+<text x="152" y="258" font-size="13.5" font-weight="700" fill="#111111">受控架构基准与跨数量级扩展</text>
+<rect x="707.6" y="243" width="122.4" height="20" rx="10" fill="#ffffff" stroke="#1f1f1f" stroke-width="1"/>
+<text x="768.8" y="256.5" font-size="10.5" font-weight="600" text-anchor="middle" fill="#111111">3 种子 × 双检查点</text>
+<rect x="156" y="266" width="196" height="40" rx="3" fill="#ebebeb" stroke="#000000" stroke-width="1.6"/>
+<text x="254.0" y="282.5" font-size="13" font-weight="700" text-anchor="middle" fill="#000000">四类异构架构</text>
+<text x="254.0" y="300.5" font-size="10.5" text-anchor="middle" fill="#333333">GPT2ABC 0.8571 (9.57M)</text>
+<rect x="392" y="266" width="196" height="40" rx="3" fill="#ffffff" stroke="#1f1f1f" stroke-width="1.2"/>
+<text x="490.0" y="282.5" font-size="13" font-weight="700" text-anchor="middle" fill="#111111">六档容量梯队</text>
+<text x="490.0" y="300.5" font-size="10.5" text-anchor="middle" fill="#4a4a4a">0.20M → 302M · α=0.248</text>
+<rect x="628" y="266" width="196" height="40" rx="3" fill="#ffffff" stroke="#1f1f1f" stroke-width="1.2"/>
+<text x="726.0" y="282.5" font-size="13" font-weight="700" text-anchor="middle" fill="#111111">Z₁₂ 移调增强</text>
+<text x="726.0" y="300.5" font-size="10.5" text-anchor="middle" fill="#4a4a4a">425k 呈现 · +5 / 域内权衡</text>
+<path d="M 352.0 286.0 L 390.0 286.0" fill="none" stroke="#1a1a1a" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M 588.0 286.0 L 626.0 286.0" fill="none" stroke="#1a1a1a" stroke-width="1.3" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<line x1="20" y1="338" x2="840" y2="338" stroke="#737373" stroke-width="1.0" stroke-dasharray="5 4"/>
+<text x="840" y="332" font-size="11" font-weight="600" text-anchor="end" fill="#525252">契约 3：冻结 Best 与 Final 检查点</text>
+<text x="20" y="386" font-size="14" font-weight="700" fill="#111111">L4 评估闭环</text>
+<text x="20" y="403" font-size="11" fill="#525252">第 3.6–4.8 节</text>
+<rect x="140.0" y="352" width="166.0" height="52" rx="3" fill="#f7f7f7" stroke="#262626" stroke-width="1.2"/>
+<text x="223.0" y="374.2" font-size="12" font-weight="700" text-anchor="middle" fill="#111111">原生 CUDA 引擎</text>
+<text x="223.0" y="391.2" font-size="10" text-anchor="middle" fill="#4a4a4a">PyTorch Δ≤3.25e-7</text>
+<rect x="318.0" y="352" width="166.0" height="52" rx="3" fill="#f7f7f7" stroke="#262626" stroke-width="1.2"/>
+<text x="401.0" y="374.2" font-size="12" font-weight="700" text-anchor="middle" fill="#111111">无修复语法覆盖</text>
+<text x="401.0" y="391.2" font-size="10" text-anchor="middle" fill="#4a4a4a">8 小节 98.8%–99.1%</text>
+<rect x="496.0" y="352" width="166.0" height="52" rx="3" fill="#f7f7f7" stroke="#262626" stroke-width="1.2"/>
+<text x="579.0" y="374.2" font-size="12" font-weight="700" text-anchor="middle" fill="#111111">9 维计算音乐学</text>
+<text x="579.0" y="391.2" font-size="10" text-anchor="middle" fill="#4a4a4a">MusPy 分布对账</text>
+<rect x="674.0" y="352" width="166.0" height="52" rx="3" fill="#f7f7f7" stroke="#262626" stroke-width="1.2"/>
+<text x="757.0" y="374.2" font-size="12" font-weight="700" text-anchor="middle" fill="#111111">前缀配对与 SSM</text>
+<text x="757.0" y="391.2" font-size="10" text-anchor="middle" fill="#4a4a4a">50 族 · +0.49 音级</text>
+<rect x="140" y="412" width="700" height="22" rx="3" fill="#ffffff" stroke="#404040" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="490.0" y="426.8" font-size="10.5" font-weight="700" text-anchor="middle" fill="#111111">原子断点落盘 · 全局 RNG 持久化 · 原始日志绑定</text>
+</svg>

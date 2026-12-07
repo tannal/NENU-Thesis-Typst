@@ -1,8 +1,53 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="860" height="300" viewBox="0 0 860 300" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="325" viewBox="0 0 860 325" font-family="Noto Sans CJK SC, Source Han Sans SC, WenQuanYi Zen Hei, PingFang SC, Microsoft YaHei, DejaVu Sans, sans-serif">
 <defs>
-<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5b6b7c"/></marker>
-<pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="#e8eef5" stroke-width="0.7"/></pattern>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#1a1a1a"/></marker>
+<marker id="ah-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#525252"/></marker>
 </defs>
-<rect width="860" height="300" fill="white"/>
-<rect width="860" height="300" fill="url(#grid)"/>
-<text x="430" y="30" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700">LoRA 的低秩旁路</text><rect x="80" y="76" width="220" height="66" rx="3" fill="white" stroke="#3c4a5a" stroke-width="1.1"/><text x="190.0" y="105.0" font-size="14" font-weight="600" text-anchor="middle" fill="#1f2933">冻结权重 W</text><text x="190.0" y="125.0" font-size="11.5" text-anchor="middle" fill="#6b7a8f">d × d，不更新</text><rect x="430" y="60" width="190" height="50" rx="3" fill="white" stroke="#3c4a5a" stroke-width="1.1"/><text x="525.0" y="81.0" font-size="13" font-weight="600" text-anchor="middle" fill="#1f2933">A：d × r</text><text x="525.0" y="101.0" font-size="11" text-anchor="middle" fill="#6b7a8f">可训练</text><rect x="430" y="122" width="190" height="50" rx="3" fill="white" stroke="#3c4a5a" stroke-width="1.1"/><text x="525.0" y="143.0" font-size="13" font-weight="600" text-anchor="middle" fill="#1f2933">B：r × d</text><text x="525.0" y="163.0" font-size="11" text-anchor="middle" fill="#6b7a8f">可训练，零初始化</text><rect x="690" y="90" width="140" height="66" rx="3" fill="white" stroke="#3c4a5a" stroke-width="1.1"/><text x="760.0" y="119.0" font-size="13" font-weight="600" text-anchor="middle" fill="#1f2933">相加</text><text x="760.0" y="139.0" font-size="11" text-anchor="middle" fill="#6b7a8f">W x + BAx</text><line x1="302" y1="109" x2="426" y2="85" stroke="#5b6b7c" stroke-width="1.4" marker-end="url(#ah)"/><line x1="302" y1="109" x2="426" y2="147" stroke="#5b6b7c" stroke-width="1.4" marker-end="url(#ah)"/><line x1="622" y1="85" x2="686" y2="108" stroke="#5b6b7c" stroke-width="1.4" marker-end="url(#ah)"/><line x1="622" y1="147" x2="686" y2="124" stroke="#5b6b7c" stroke-width="1.4" marker-end="url(#ah)"/><text x="430" y="214" font-size="13" fill="#0f766e" text-anchor="middle" font-weight="600">r ≪ d：可训练参数由 d² 降至 2dr</text><text x="430" y="240" font-size="12" fill="#6b7a8f" text-anchor="middle" font-weight="400">d = 4096、r = 16 时由 1.68×10⁷ 降至 1.31×10⁵，压缩约 128 倍</text></svg>
+<rect width="860" height="325" fill="#ffffff"/>
+<rect x="196" y="16" width="268" height="36" rx="3" fill="#ebebeb" stroke="#000000" stroke-width="1.6"/>
+<text x="330.0" y="38.8" font-size="12.5" font-weight="700" text-anchor="middle" fill="#000000">输出 h = W_0 x + (α/r) B A x</text>
+<circle cx="330" cy="82" r="14" fill="#ebebeb" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="330" y="87" font-size="14" font-weight="700" text-anchor="middle" fill="#111111">+</text>
+<path d="M 330.0 68.0 L 330.0 54.0" fill="none" stroke="#1a1a1a" stroke-width="1.3" marker-end="url(#ah)"/>
+<rect x="20" y="122" width="232" height="134" rx="4" fill="#ffffff" stroke="#404040" stroke-width="1.3" stroke-dasharray="5 3"/>
+<text x="32" y="144" font-size="13.5" font-weight="700" fill="#111111">冻结主干</text>
+<rect x="185.0" y="129" width="57.0" height="20" rx="10" fill="#ffffff" stroke="#404040" stroke-width="1"/>
+<text x="213.5" y="142.5" font-size="10.5" font-weight="600" text-anchor="middle" fill="#111111">Frozen</text>
+<rect x="40" y="162" width="192" height="74" rx="3" fill="#f7f7f7" stroke="#262626" stroke-width="1.2"/>
+<text x="136.0" y="195.0" font-size="12.5" font-weight="700" text-anchor="middle" fill="#111111">原始权重 W_0</text>
+<text x="136.0" y="212.5" font-size="11" text-anchor="middle" fill="#4a4a4a">R^{d_out × d_in}</text>
+<rect x="276" y="122" width="290" height="134" rx="4" fill="#f7f7f7" stroke="#1f1f1f" stroke-width="1.3"/>
+<text x="288" y="144" font-size="13.5" font-weight="700" fill="#111111">低秩旁路</text>
+<rect x="500.8" y="129" width="55.2" height="20" rx="10" fill="#ffffff" stroke="#1f1f1f" stroke-width="1"/>
+<text x="528.4" y="142.5" font-size="10.5" font-weight="600" text-anchor="middle" fill="#111111">r ≪ d</text>
+<rect x="300" y="206" width="242" height="36" rx="3" fill="#ffffff" stroke="#1f1f1f" stroke-width="1.2"/>
+<text x="421.0" y="228.2" font-size="11.5" font-weight="700" text-anchor="middle" fill="#111111">A ∈ R^{r × d_in}  （高斯初始化）</text>
+<rect x="322" y="150" width="198" height="36" rx="3" fill="#ebebeb" stroke="#000000" stroke-width="1.6"/>
+<text x="421.0" y="172.2" font-size="11.5" font-weight="700" text-anchor="middle" fill="#000000">B ∈ R^{d_out × r}  （零初始化）</text>
+<path d="M 421.0 206.0 L 421.0 188.0" fill="none" stroke="#1a1a1a" stroke-width="1.3" marker-end="url(#ah)"/>
+<rect x="212" y="278" width="236" height="34" rx="3" fill="#f7f7f7" stroke="#262626" stroke-width="1.2"/>
+<text x="330.0" y="299.8" font-size="12.5" font-weight="700" text-anchor="middle" fill="#111111">输入 x ∈ R^{d_in}</text>
+<path d="M 330.0 278.0 L 330.0 266.0 L 136.0 266.0 L 136.0 238.0" fill="none" stroke="#1a1a1a" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M 330.0 278.0 L 330.0 266.0 L 421.0 266.0 L 421.0 244.0" fill="none" stroke="#1a1a1a" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M 136.0 162.0 L 136.0 82.0 L 314.0 82.0" fill="none" stroke="#1a1a1a" stroke-width="1.3" marker-end="url(#ah)"/>
+<rect x="190.8" y="73.0" width="42.5" height="17" rx="2" fill="#ffffff"/>
+<text x="212.0" y="85.5" font-size="11" font-weight="600" text-anchor="middle" fill="#1a1a1a">W_0 x</text>
+<path d="M 421.0 150.0 L 421.0 82.0 L 346.0 82.0" fill="none" stroke="#1a1a1a" stroke-width="1.3" marker-end="url(#ah)"/>
+<rect x="377.9" y="93.0" width="86.2" height="17" rx="2" fill="#ffffff"/>
+<text x="421.0" y="105.5" font-size="11" font-weight="600" text-anchor="middle" fill="#1a1a1a">(α/r) B A x</text>
+<rect x="596" y="16" width="246" height="296" rx="4" fill="#f7f7f7" stroke="#1f1f1f" stroke-width="1.3"/>
+<text x="608" y="38" font-size="13.5" font-weight="700" fill="#111111">推理融并与定位</text>
+<rect x="758.0" y="23" width="74.0" height="20" rx="10" fill="#ffffff" stroke="#1f1f1f" stroke-width="1"/>
+<text x="795.0" y="36.5" font-size="10.5" font-weight="600" text-anchor="middle" fill="#111111">零额外延迟</text>
+<rect x="614" y="54" width="210" height="68" rx="3" fill="#ebebeb" stroke="#000000" stroke-width="1.6"/>
+<text x="719.0" y="83.8" font-size="12" font-weight="700" text-anchor="middle" fill="#000000">权重无损融并</text>
+<text x="719.0" y="100.8" font-size="10.8" text-anchor="middle" fill="#333333">W = W_0 + (α/r) B A</text>
+<rect x="614" y="140" width="210" height="68" rx="3" fill="#ffffff" stroke="#1f1f1f" stroke-width="1.2"/>
+<text x="719.0" y="169.8" font-size="12" font-weight="700" text-anchor="middle" fill="#111111">压缩比示例</text>
+<text x="719.0" y="186.8" font-size="10.8" text-anchor="middle" fill="#4a4a4a">d=4096, r=16 → 128×</text>
+<rect x="614" y="226" width="210" height="68" rx="3" fill="#ffffff" stroke="#404040" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="719.0" y="249.3" font-size="12" font-weight="700" text-anchor="middle" fill="#111111">本文角色界定</text>
+<text x="719.0" y="266.3" font-size="10.2" text-anchor="middle" fill="#4a4a4a">第 3–4 章从零训练</text>
+<text x="719.0" y="280.0" font-size="10.2" text-anchor="middle" fill="#4a4a4a">LoRA 作后续迁移路径</text>
+<path d="M 566.0 188.0 L 594.0 188.0" fill="none" stroke="#1a1a1a" stroke-width="1.3" stroke-dasharray="5 3" marker-end="url(#ah)"/>
+</svg>

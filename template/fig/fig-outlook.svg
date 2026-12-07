@@ -1,8 +1,53 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="860" height="480" viewBox="0 0 860 480" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="310" viewBox="0 0 860 310" font-family="Noto Sans CJK SC, Source Han Sans SC, WenQuanYi Zen Hei, PingFang SC, Microsoft YaHei, DejaVu Sans, sans-serif">
 <defs>
-<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5b6b7c"/></marker>
-<pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="#e8eef5" stroke-width="0.7"/></pattern>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#1a1a1a"/></marker>
+<marker id="ah-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#525252"/></marker>
 </defs>
-<rect width="860" height="480" fill="white"/>
-<rect width="860" height="480" fill="url(#grid)"/>
-<text x="430" y="30" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700">从当前基座到后续研究的四条路径</text><rect x="300" y="56" width="260" height="62" rx="3" fill="white" stroke="#3c4a5a" stroke-width="1.1"/><text x="430.0" y="83.0" font-size="14.5" font-weight="600" text-anchor="middle" fill="#1f2933">本章基座</text><text x="430.0" y="103.0" font-size="11.5" text-anchor="middle" fill="#6b7a8f">9.57M GPT2ABC · 六档梯队</text><rect x="40" y="176" width="170" height="96" rx="3" fill="white" stroke="#3c4a5a" stroke-width="1.1"/><text x="125.0" y="220.0" font-size="13.5" font-weight="600" text-anchor="middle" fill="#1f2933">容量前沿</text><text x="125.0" y="240.0" font-size="11" text-anchor="middle" fill="#6b7a8f">固定计算预算</text><text x="125.0" y="257.0" font-size="11" text-anchor="middle" fill="#6b7a8f">搜索 N 与 D 的最优配比</text><path d="M 430 120 L 125 120 L 125 172" fill="none" stroke="#5b6b7c" stroke-width="1.3" marker-end="url(#ah)"/><rect x="245" y="176" width="170" height="96" rx="3" fill="white" stroke="#3c4a5a" stroke-width="1.1"/><text x="330.0" y="220.0" font-size="13.5" font-weight="600" text-anchor="middle" fill="#1f2933">表示与时间</text><text x="330.0" y="240.0" font-size="11" text-anchor="middle" fill="#6b7a8f">相对音程 / 均匀时间步</text><text x="330.0" y="257.0" font-size="11" text-anchor="middle" fill="#6b7a8f">匹配音乐时间跨度</text><path d="M 430 120 L 330 120 L 330 172" fill="none" stroke="#5b6b7c" stroke-width="1.3" marker-end="url(#ah)"/><rect x="450" y="176" width="170" height="96" rx="3" fill="white" stroke="#3c4a5a" stroke-width="1.1"/><text x="535.0" y="220.0" font-size="13.5" font-weight="600" text-anchor="middle" fill="#1f2933">条件与结构</text><text x="535.0" y="240.0" font-size="11" text-anchor="middle" fill="#6b7a8f">远距前缀扰动</text><text x="535.0" y="257.0" font-size="11" text-anchor="middle" fill="#6b7a8f">宏观曲式规划</text><path d="M 430 120 L 535 120 L 535 172" fill="none" stroke="#5b6b7c" stroke-width="1.3" marker-end="url(#ah)"/><rect x="655" y="176" width="170" height="96" rx="3" fill="white" stroke="#3c4a5a" stroke-width="1.1"/><text x="740.0" y="220.0" font-size="13.5" font-weight="600" text-anchor="middle" fill="#1f2933">人耳与场景</text><text x="740.0" y="240.0" font-size="11" text-anchor="middle" fill="#6b7a8f">盲测听评 · 跨域迁移</text><text x="740.0" y="257.0" font-size="11" text-anchor="middle" fill="#6b7a8f">边缘部署</text><path d="M 430 120 L 740 120 L 740 172" fill="none" stroke="#5b6b7c" stroke-width="1.3" marker-end="url(#ah)"/><line x1="122" y1="120" x2="742" y2="120" stroke="#5b6b7c" stroke-width="1.3"/><rect x="40" y="320" width="180" height="84" rx="3" fill="white" stroke="#3c4a5a" stroke-width="1.1"/><text x="130.0" y="358.0" font-size="13" font-weight="600" text-anchor="middle" fill="#1f2933">固定预算实验</text><text x="130.0" y="378.0" font-size="10.8" text-anchor="middle" fill="#6b7a8f">同计算量下比较容量</text><line x1="130" y1="276" x2="130" y2="316" stroke="#5b6b7c" stroke-width="1.2" stroke-dasharray="4 4" marker-end="url(#ah)"/><rect x="245" y="320" width="180" height="84" rx="3" fill="white" stroke="#3c4a5a" stroke-width="1.1"/><text x="335.0" y="358.0" font-size="13" font-weight="600" text-anchor="middle" fill="#1f2933">匹配时间表示</text><text x="335.0" y="378.0" font-size="10.8" text-anchor="middle" fill="#6b7a8f">按小节而非词元对齐</text><line x1="335" y1="276" x2="335" y2="316" stroke="#5b6b7c" stroke-width="1.2" stroke-dasharray="4 4" marker-end="url(#ah)"/><rect x="450" y="320" width="180" height="84" rx="3" fill="white" stroke="#3c4a5a" stroke-width="1.1"/><text x="540.0" y="358.0" font-size="13" font-weight="600" text-anchor="middle" fill="#1f2933">可证伪的结构</text><text x="540.0" y="378.0" font-size="10.8" text-anchor="middle" fill="#6b7a8f">顺序扰动与主题保持</text><line x1="540" y1="276" x2="540" y2="316" stroke="#5b6b7c" stroke-width="1.2" stroke-dasharray="4 4" marker-end="url(#ah)"/><rect x="655" y="320" width="180" height="84" rx="3" fill="white" stroke="#3c4a5a" stroke-width="1.1"/><text x="745.0" y="358.0" font-size="13" font-weight="600" text-anchor="middle" fill="#1f2933">可复现的听评</text><text x="745.0" y="378.0" font-size="10.8" text-anchor="middle" fill="#6b7a8f">受试者 · 盲测 · 统计</text><line x1="745" y1="276" x2="745" y2="316" stroke="#5b6b7c" stroke-width="1.2" stroke-dasharray="4 4" marker-end="url(#ah)"/><text x="430" y="448" font-size="12" fill="#6b7a8f" text-anchor="middle" font-weight="400">四条路径共享同一评价口径：可复查的协议、原始输出与分层不确定性</text></svg>
+<rect width="860" height="310" fill="#ffffff"/>
+<rect x="18.0" y="16" width="195.5" height="126" rx="4" fill="#f7f7f7" stroke="#1f1f1f" stroke-width="1.3"/>
+<rect x="28.0" y="26" width="175.5" height="32" rx="3" fill="#ebebeb" stroke="#000000" stroke-width="1.6"/>
+<text x="115.8" y="46.5" font-size="12" font-weight="700" text-anchor="middle" fill="#000000">一、固定预算前沿</text>
+<rect x="28.0" y="66" width="175.5" height="66" rx="3" fill="#ffffff" stroke="#1f1f1f" stroke-width="1.2"/>
+<text x="115.8" y="95.5" font-size="10.5" text-anchor="middle" fill="#4a4a4a">等算力 IsoFLOP 搜索</text>
+<text x="115.8" y="109.5" font-size="10.5" text-anchor="middle" fill="#4a4a4a">2×2 架构正交消融</text>
+<path d="M 115.8 172.0 L 115.8 144.0" fill="none" stroke="#1a1a1a" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="227.5" y="16" width="195.5" height="126" rx="4" fill="#f7f7f7" stroke="#1f1f1f" stroke-width="1.3"/>
+<rect x="237.5" y="26" width="175.5" height="32" rx="3" fill="#ebebeb" stroke="#000000" stroke-width="1.6"/>
+<text x="325.2" y="46.5" font-size="12" font-weight="700" text-anchor="middle" fill="#000000">二、时间对齐表示</text>
+<rect x="237.5" y="66" width="175.5" height="66" rx="3" fill="#ffffff" stroke="#1f1f1f" stroke-width="1.2"/>
+<text x="325.2" y="95.5" font-size="10.5" text-anchor="middle" fill="#4a4a4a">按小节/节拍对齐</text>
+<text x="325.2" y="109.5" font-size="10.5" text-anchor="middle" fill="#4a4a4a">对照 MuseTok / BEAT</text>
+<path d="M 325.2 172.0 L 325.2 144.0" fill="none" stroke="#1a1a1a" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="437.0" y="16" width="195.5" height="126" rx="4" fill="#f7f7f7" stroke="#1f1f1f" stroke-width="1.3"/>
+<rect x="447.0" y="26" width="175.5" height="32" rx="3" fill="#ebebeb" stroke="#000000" stroke-width="1.6"/>
+<text x="534.8" y="46.5" font-size="12" font-weight="700" text-anchor="middle" fill="#000000">三、结构因果干预</text>
+<rect x="447.0" y="66" width="175.5" height="66" rx="3" fill="#ffffff" stroke="#1f1f1f" stroke-width="1.2"/>
+<text x="534.8" y="95.5" font-size="10.5" text-anchor="middle" fill="#4a4a4a">前缀扰动与动机篡改</text>
+<text x="534.8" y="109.5" font-size="10.5" text-anchor="middle" fill="#4a4a4a">分层量化 SSM 结构</text>
+<path d="M 534.8 172.0 L 534.8 144.0" fill="none" stroke="#1a1a1a" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="646.5" y="16" width="195.5" height="126" rx="4" fill="#f7f7f7" stroke="#1f1f1f" stroke-width="1.3"/>
+<rect x="656.5" y="26" width="175.5" height="32" rx="3" fill="#ebebeb" stroke="#000000" stroke-width="1.6"/>
+<text x="744.2" y="46.5" font-size="12" font-weight="700" text-anchor="middle" fill="#000000">四、听评与轻部署</text>
+<rect x="656.5" y="66" width="175.5" height="66" rx="3" fill="#ffffff" stroke="#1f1f1f" stroke-width="1.2"/>
+<text x="744.2" y="95.5" font-size="10.5" text-anchor="middle" fill="#4a4a4a">双盲听评 · POP909 迁移</text>
+<text x="744.2" y="109.5" font-size="10.5" text-anchor="middle" fill="#4a4a4a">剪枝量化与交互创作</text>
+<path d="M 744.2 172.0 L 744.2 144.0" fill="none" stroke="#1a1a1a" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="18" y="172" width="824" height="24" rx="3" fill="#ffffff" stroke="#404040" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="430.0" y="188.0" font-size="11" font-weight="700" text-anchor="middle" fill="#111111">复用契约：保守旋律族隔离 · 原生检查点数值复核 · 无修复多维评测</text>
+<rect x="18" y="212" width="824" height="82" rx="4" fill="#f7f7f7" stroke="#1f1f1f" stroke-width="1.3"/>
+<text x="30" y="234" font-size="13.5" font-weight="700" fill="#111111">本文已验证的可复查研究基座（第 3–4 章）</text>
+<rect x="746.8" y="219" width="85.2" height="20" rx="10" fill="#ffffff" stroke="#1f1f1f" stroke-width="1"/>
+<text x="789.4" y="232.5" font-size="10.5" font-weight="600" text-anchor="middle" fill="#111111">端到端可复现</text>
+<rect x="32.0" y="242" width="190.0" height="42" rx="3" fill="#f7f7f7" stroke="#262626" stroke-width="1.2"/>
+<text x="127.0" y="259.1" font-size="11.5" font-weight="700" text-anchor="middle" fill="#111111">表示基座</text>
+<text x="127.0" y="275.6" font-size="9.8" text-anchor="middle" fill="#4a4a4a">ABCTokenizer · |V|=118</text>
+<rect x="234.0" y="242" width="190.0" height="42" rx="3" fill="#f7f7f7" stroke="#262626" stroke-width="1.2"/>
+<text x="329.0" y="259.1" font-size="11.5" font-weight="700" text-anchor="middle" fill="#111111">架构与引擎</text>
+<text x="329.0" y="275.6" font-size="9.8" text-anchor="middle" fill="#4a4a4a">GPT2ABC 9.57M · CUDA</text>
+<rect x="436.0" y="242" width="190.0" height="42" rx="3" fill="#f7f7f7" stroke="#262626" stroke-width="1.2"/>
+<text x="531.0" y="259.1" font-size="11.5" font-weight="700" text-anchor="middle" fill="#111111">规模与增强</text>
+<text x="531.0" y="275.6" font-size="9.8" text-anchor="middle" fill="#4a4a4a">0.20M–302M · Z₁₂ 定理</text>
+<rect x="638.0" y="242" width="190.0" height="42" rx="3" fill="#f7f7f7" stroke="#262626" stroke-width="1.2"/>
+<text x="733.0" y="259.1" font-size="11.5" font-weight="700" text-anchor="middle" fill="#111111">双轨与干预</text>
+<text x="733.0" y="275.6" font-size="9.8" text-anchor="middle" fill="#4a4a4a">9 维 MusPy · 50 族配对</text>
+</svg>
