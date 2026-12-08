@@ -90,7 +90,7 @@ $ bold(h)_t = bold(o)_t dot.o tanh(bold(C)_t) $ <eq-lstm-hidden-output>
 
 $ frac(partial bold(C)_t, partial bold(C)_(t-1)) = bold("diag")(bold(f)_t) $ <eq-lstm-additive-grad>
 
-由@eq-lstm-additive-grad 可知，当遗忘门偏置正向初始化且 $bold(f)_t -> bold(1)$ 时，细胞通道近似退化为恒等映射，使误差信号能够稳定跨越数十至上百步回传，从而奠定了早期蓝调与民谣生成系统（如 folk-rnn）的基础#cite(<eck2002finding>)#cite(<liang2017automatic>)#cite(<sturm2016music>)。然而，正如@fig-lstm-gate 底部所指出的，LSTM 仍无法摆脱两项本质制约：其一，时间步 $t$ 必须等待 $t-1$ 完成后方可执行，串行递归无法充分发挥 GPU 的全序列并行算力（第三章实测在 $T = 256$ 时双层 LSTM 前向时延高达 40.26 ms，约为同序列长度 Transformer 的 12 倍）；其二，历史信息仍被迫压缩进固定维度的单一向量 $bold(C)_t$，面对复杂跨小节主题复用时依然面临容量瓶颈。
+由@eq-lstm-additive-grad 可知，当遗忘门偏置正向初始化且 $bold(f)_t -> bold(1)$ 时，细胞通道近似退化为恒等映射，使误差信号能够稳定跨越数十至上百步回传，从而奠定了早期蓝调与民谣生成系统（如 Folk-RNN）的基础#cite(<eck2002finding>)#cite(<liang2017automatic>)#cite(<sturm2016music>)。然而，正如@fig-lstm-gate 底部所指出的，LSTM 仍无法摆脱两项本质制约：其一，时间步 $t$ 必须等待 $t-1$ 完成后方可执行，串行递归无法充分发挥 GPU 的全序列并行算力（第三章实测在 $T = 256$ 时双层 LSTM 前向时延高达 40.26 ms，约为同序列长度 Transformer 的 12 倍）；其二，历史信息仍被迫压缩进固定维度的单一向量 $bold(C)_t$，面对复杂跨小节主题复用时依然面临容量瓶颈。
 
 
 == 因果自注意力与现代大语言模型
@@ -157,7 +157,7 @@ $ "MLP"(bold(Z)) = "GELU"(bold(Z) bold(W)_(f c 1) + bold(b)_(f c 1)) bold(W)_(f 
 
 === 参数高效微调与 LoRA 原理
 
-当下游任务需要直接复用数十亿参数的通用预训练大语言模型基座时，全参数微调不仅面临严峻的优化器显存壁垒（FP32 AdamW 需为参数、梯度与一二阶动量分配 $16N$ 字节静态显存），而且在小规模垂直领域音乐语料上极易诱发过拟合与通用序列知识遗忘。在适配器调优（Adapter）#cite(<houlsby2019adapter>)与前缀微调（Prefix-Tuning）#cite(<li2021prefix>)等参数高效微调（PEFT）路线基础上，Hu 等人提出的低秩自适应（Low-Rank Adaptation, LoRA）#cite(<hu2021lora>)#cite(<hu2022lora>)依托“任务适配权重增量具有极低内在秩（Intrinsic Rank）”的几何假设#cite(<aghajanyan2021intrinsic>)，成为当前大模型垂直迁移的主流范式。
+当下游任务需要直接复用数十亿参数的通用预训练大语言模型基座时，全参数微调不仅面临严峻的优化器显存壁垒（FP32 AdamW 需为参数、梯度与一二阶动量分配 $16N$ 字节静态显存），而且在小规模垂直领域音乐语料上极易诱发过拟合与通用序列知识遗忘。在适配器调优（Adapter）#cite(<houlsby2019adapter>)与前缀微调（Prefix-Tuning）#cite(<li2021prefix>)等参数高效微调（PEFT）路线基础上，Hu 等人提出的低秩自适应（Low-Rank Adaptation, LoRA）#cite(<hu2022lora>)依托“任务适配权重增量具有极低内在秩（Intrinsic Rank）”的几何假设#cite(<aghajanyan2021intrinsic>)，成为当前大模型垂直迁移的主流范式。
 
 设线性投影层的冻结预训练权重为 $bold(W)_0 in bb(R)^(d_"out" times d_"in")$，LoRA 将权重更新量 $Delta bold(W)$ 参数化分解为秩 $r << min(d_"out", d_"in")$ 的降维矩阵 $bold(A) in bb(R)^(r times d_"in")$ 与升维矩阵 $bold(B) in bb(R)^(d_"out" times r)$ 之积：
 
