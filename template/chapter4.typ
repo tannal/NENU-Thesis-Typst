@@ -155,35 +155,36 @@ $ sum_(j=a)^b Phi(cal(M)_k (n_j)) = sum_(j=a)^b d_j equiv "Meter"(cal(B)) $ <eq-
     booktabs: true,
     title: [Training-Only Twelve-Offset Transposition Augmentation]
   )[
-    + *function* $italic("augment")(cal(D)_"train", italic("Vocab"), K_"max", T, Delta_"stride")$
+    + *function* $italic("Augment")(cal(D)_"train", italic("Vocab"), K_"max", T, Delta_"stride")$
     + *assert* $cal(F)_"train" inter (cal(F)_"val" union cal(F)_"test") = emptyset$
     + $cal(B) arrow.l [ ]$, $cal(U)_"text" arrow.l emptyset$, $cal(U)_"event" arrow.l emptyset$, $P_"cnt" arrow.l 0$, $D_"aug" arrow.l 0$
-    + *for* *each* $r = (M, L, B) in cal(D)_"train"$ *do*
-      + *for* $k$ *from* $-5$ *to* $+6$ *do*
+    + *for each* $r = (M, L, B) in cal(D)_"train"$ *do*
+      + *for* $k = -5$ *to* $+6$ *do*
         + $B'_k arrow.l [ ]$
-        + *for* *each* $tau in italic("lex")(B)$ *do*
-          + *if* $tau$ 为显式音高事件 $(a, n, o)$ *then*
-            + $p' arrow.l italic("to_midi")(a, n, o) + k$
+        + *for each* $tau in italic("Lex")(B)$ *do*
+          + *if* $tau$ is an explicit pitch event $(a, n, o)$ *then*
+            + $p' arrow.l italic("ToMidi")(a, n, o) + k$
             + *assert* $p' in [0, 127]$
-            + $B'_k."append"(italic("to_explicit_abc")(p'))$
-          + *else if* $tau$ 为隐式音高或中途转调标记 *then*
-            + *raise* [非显式音高语料错误]
+            + $B'_k."append"(italic("ToExplicitABC")(p'))$
+          + *else if* $tau$ is an implicit pitch or a mid-tune key change *then*
+            + *raise* $italic("NonExplicitPitchError")$
           + *else*
             + $B'_k."append"(tau)$
-          + *end*
-        + *end*
-        + $s'_k arrow.l italic("format_abc")(M, L, "K:C", B'_k)$
-        + $bold(x) arrow.l italic("encode")(s'_k, italic("Vocab"), K_"max")$
-        + *assert* $italic("decode")(bold(x), italic("Vocab")) = s'_k$
-        + $(cal(R), n_"tgt") arrow.l italic("slice_windows")(bold(x), T, Delta_"stride")$
+          + *end if*
+        + *end for*
+        + $s'_k arrow.l italic("FormatABC")(M, L, "K:C", B'_k)$
+        + $bold(x) arrow.l italic("Encode")(s'_k, italic("Vocab"), K_"max")$
+        + *assert* $italic("Decode")(bold(x), italic("Vocab")) = s'_k$
+        + $(cal(R), n_"tgt") arrow.l italic("SliceWindows")(bold(x), T, Delta_"stride")$
         + $cal(B)."extend"(cal(R))$, $P_"cnt" arrow.l P_"cnt" + 1$, $D_"aug" arrow.l D_"aug" + n_"tgt"$
-        + $cal(U)_"text" arrow.l cal(U)_"text" union {s'_k}$, $cal(U)_"event" arrow.l cal(U)_"event" union {italic("events")(s'_k)}$
-      + *end*
-    + *end*
-    + 写入二进制文件头并计算 $"SHA-256"(cal(B))$ 审计清单
+        + $cal(U)_"text" arrow.l cal(U)_"text" union {s'_k}$, $cal(U)_"event" arrow.l cal(U)_"event" union {italic("Events")(s'_k)}$
+      + *end for*
+    + *end for*
+    + write the binary file header and compute the audit manifest $"SHA-256"(cal(B))$
     + *return* $(cal(B), P_"cnt", |cal(U)_"text"|, |cal(U)_"event"|, D_"aug")$
+    + *end function*
   ],
-  caption: [训练族内十二偏移整曲移调增强与多口径审计算法],
+  caption: [Twelve-offset whole-piece transposition augmentation within the training split, with multi-criterion auditing],
 ) <algo-ch4-augment>
 
 训练集 35,442 条记录，每条十二次呈现形成 425,304 个增强版本，一次完整增强池包含 78,028,625 个评分目标。去重审计得到 232,295 个唯一规范化文本与 232,278 个唯一绝对音高事件序列，两者相差 17 条，来自不同表记映射到同一音乐事件的情形。约 193,026 次呈现与其他绝对事件序列重复，占呈现数的 45.4%，来源包括原始记录本身已有的移调关系与增强后的碰撞。
